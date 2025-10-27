@@ -1,0 +1,80 @@
+#!/bin/bash
+
+#Pablo Gonzalo Marichal Acosta
+#2° Bachillerato - UTU - Sistema Operativo
+#Descripcion:
+# Este script sirve para buscar palabras en cualquier pagina.
+#
+
+PAGINAS="paginas.txt"
+RESULTADOS="resultado.txt"
+
+touch "$PAGINAS" "$RESULTADOS"
+
+while true; do
+echo "Opcion"
+echo "1)Agregar pagina"
+echo "2)Mostar pagina"
+echo "3)Buscar palabra y Analizar contenido"
+echo "4)Mostar resultado de la busqueda"
+echo "5)Limpieza y Resultado"
+echo "6)Salir"
+
+
+read -p "opcion:" op
+
+
+#Agregar pagina
+if [ "$op" = "1" ]; then
+echo "Ingrese una URL:"
+read url
+echo $url>>$PAGINAS
+echo "URL agregada correctamente."
+fi
+
+
+#Mostrar pagina
+if [ "$op" = "2" ]; then
+echo "Listado de paginas"
+cat $PAGINAS
+fi
+
+
+#Buscar palabra y analizar contenido
+if [ "$op" = "3" ]; then
+echo "Ingrese la palabra para buscar:"
+read palabra
+echo "" > $RESULTADOS
+while read url; do
+if curl -s "$url" | grep -i "$palabra" >> $RESULTADOS; then
+echo "" >> $RESULTADOS
+echo "Busqueda completada. Resultados guardados en $RESULTADOS"
+echo "" >>$RESULTADOS
+fi
+done < $PAGINAS
+fi
+
+
+#Mostrar resultado de la busqueda
+if [ "$op" = "4" ]; then
+echo "Ingresa la palaba para mostrar:"
+read palabra
+grep -i "$palabra" "$RESULTADOS"
+fi
+
+
+#Limpieza y Resultado
+if [ "$op" = "5" ]; then
+echo "Ingrese el nombre del proceso a buscar:"
+read proceso
+ps aux | grep "$proceso"
+fi
+
+
+#Salir
+if [ "$op" = "6"  ]; then
+echo "Salir correctamente"
+break
+fi
+
+done
